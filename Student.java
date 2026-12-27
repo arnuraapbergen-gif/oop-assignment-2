@@ -1,0 +1,44 @@
+class Student extends Person {
+    private double gpa;
+
+    Student() {
+        super();
+    }
+
+    Student(String name, String surname, double gpa) {
+        super(name, surname);
+        this.gpa = gpa;
+    }
+
+    @Override
+    public String getPosition() {
+        return "Student";
+    }
+
+    public double getGpa() {
+        return gpa;
+    }
+
+    public void setGpa(double gpa) {
+        this.gpa = gpa;
+    }
+
+    @Override
+    public double getPaymentAmount() {
+        if (gpa > 2.67) {
+            return 36660.0;
+        } else {
+            return 0.0;
+        }
+    }
+
+    @Override
+    public int compareTo(Person other) {
+        return Double.compare(getPaymentAmount(), other.getPaymentAmount());
+    }
+
+    @Override
+    public String toString() {
+        return "Student: " + super.toString();
+    }
+}
